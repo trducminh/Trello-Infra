@@ -50,6 +50,14 @@ services:
       timeout: 5s
       retries: 10
 
+  # Catches every outgoing email: SMTP on 1025, inbox UI on 8025.
+  mailpit:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
 volumes:
   pg_data_dev:
   redis_data_dev:
